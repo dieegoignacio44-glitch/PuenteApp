@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores de la maqueta: azul del canal y naranja de las torres -->
+    <color name="azul_canal">#FF1565C0</color>
+    <color name="azul_oscuro">#FF0D47A1</color>
+    <color name="naranja_torre">#FFEF6C00</color>
+    <color name="naranja_oscuro">#FFE65100</color>
+    <color name="gris_orilla">#FFB0BEC5</color>
+    <color name="gris_tablero">#FF37474F</color>
+    <color name="rojo_semaforo">#FFE53935</color>
+    <color name="verde_semaforo">#FF43A047</color>
+    <color name="rojo_alerta">#FFC62828</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

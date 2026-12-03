@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="#FF0D47A1"
+                android:startColor="#FF42A5F5" />
+        </shape>
+    </item>
+    <!-- Ondas -->
+    <item android:gravity="top" android:top="8dp" android:height="2dp" android:left="6dp" android:right="6dp">
+        <shape android:shape="line">
+            <stroke android:width="2dp" android:color="#66FFFFFF" android:dashWidth="10dp" android:dashGap="8dp" />
+        </shape>
+    </item>
+    <item android:gravity="top" android:top="20dp" android:height="2dp" android:left="14dp" android:right="2dp">
+        <shape android:shape="line">
+            <stroke android:width="2dp" android:color="#44FFFFFF" android:dashWidth="8dp" android:dashGap="10dp" />
+        </shape>
+    </item>
+</layer-list>

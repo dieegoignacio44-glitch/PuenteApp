@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// Reglas de seguridad de Cloud Firestore para PuenteApp.
+// Solo usuarios con sesión iniciada; cada uno accede únicamente a sus propios datos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Incidencias: el dueño es el usuario cuyo UID está en userId
+    match /incidencias/{incidenciaId} {
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.titulo is string
+                    && request.resource.data.titulo.size() >= 4
+                    && request.resource.data.gravedad >= 1
+                    && request.resource.data.gravedad <= 5;
+
+      allow read, delete: if request.auth != null
+                          && resource.data.userId == request.auth.uid;
+
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Estado en vivo del puente: un documento por operador, con su UID como ID
+    match /estados/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Todo lo demás queda cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

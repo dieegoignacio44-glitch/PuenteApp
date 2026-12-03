@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "PuenteApp",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -150, "left": 20, "attrs": { "distance": "100" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": -150, "left": 260, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledRojo", "top": -120, "left": 430, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "ledVerde", "top": -120, "left": 480, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": 420, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -40, "left": 470, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 250, "left": 300, "attrs": { "color": "blue" } }
+  ],
+  "connections": [
+    [ "ultrasonic1:VCC", "uno:5V", "red", [] ],
+    [ "ultrasonic1:GND", "uno:GND.1", "black", [] ],
+    [ "ultrasonic1:TRIG", "uno:9", "orange", [] ],
+    [ "ultrasonic1:ECHO", "uno:10", "yellow", [] ],
+    [ "servo1:V+", "uno:5V", "red", [] ],
+    [ "servo1:GND", "uno:GND.1", "black", [] ],
+    [ "servo1:PWM", "uno:6", "purple", [] ],
+    [ "uno:4", "r1:1", "red", [] ],
+    [ "r1:2", "ledRojo:A", "red", [] ],
+    [ "ledRojo:C", "uno:GND.2", "black", [] ],
+    [ "uno:5", "r2:1", "green", [] ],
+    [ "r2:2", "ledVerde:A", "green", [] ],
+    [ "ledVerde:C", "uno:GND.2", "black", [] ],
+    [ "btn1:1.l", "uno:2", "blue", [] ],
+    [ "btn1:2.l", "uno:GND.3", "black", [] ]
+  ]
+}
